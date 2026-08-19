@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial | Dileta Pastelaria & Onira Labs</title>
+    <meta name="description" content="Proposta comercial de canal próprio para a Dileta Pastelaria: 3x R$ 800,00 de implementação + R$ 100,00/mês de acompanhamento. Pedido direto no WhatsApp, com domínio 100% da marca.">
+
+    <!-- Página de proposta: acessível por link direto, fora dos buscadores -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-page: #FBF8F5;
+            --bg-card: #FFFFFF;
+            --text-dark: #241408;
+            --text-main: #4A3626;
+            --text-muted: #7A6B5C;
+
+            --primary: #3B170B;
+            --primary-hover: #2A0F07;
+
+            --secondary: #C9962F;
+            --secondary-light: #FBF2E1;
+
+            --emerald: #059669;
+            --emerald-light: #ECFDF5;
+
+            --border: #E7DDD2;
+            --font-heading: 'Outfit', -apple-system, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Nav */
+        .proposal-nav {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #F5F0E9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background: rgba(59, 23, 11, 0.08);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Main Hero Hook */
+        .offer-hero { padding: 28px 0 20px 0; }
+
+        .offer-card-main {
+            background: linear-gradient(135deg, #2E190C 0%, #170D07 100%);
+            color: #FFFFFF;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 12px 30px rgba(23, 13, 7, 0.25);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(201, 150, 47, 0.2);
+            border: 1px solid var(--secondary);
+            border-radius: 9999px;
+            color: #F3D9A4;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .offer-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+        }
+
+        .offer-title span { color: var(--secondary); }
+
+        .offer-desc {
+            font-size: 1.05rem;
+            color: #D9CCBE;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Domain Strip */
+        .domain-strip {
+            background: var(--emerald-light);
+            border: 1.5px solid rgba(5, 150, 105, 0.4);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .domain-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0F172A;
+        }
+
+        .domain-price strong {
+            font-size: 1.1rem;
+            color: #047857;
+            display: block;
+            text-align: right;
+        }
+
+        .domain-price span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(36, 20, 8, 0.04);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i { color: var(--primary); }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feature-box {
+            background: #FAF6F1;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        .feature-box h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-box p {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+        }
+
+        .comparison-table th {
+            text-align: left;
+            padding: 12px;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .comparison-table td {
+            padding: 14px 12px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:last-child td { border-bottom: none; }
+
+        /* Financial Split */
+        .financial-split {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .fin-box-main {
+            background: var(--secondary-light);
+            border: 1.5px solid rgba(201, 150, 47, 0.4);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .fin-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #8A6215;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fin-total {
+            font-family: var(--font-heading);
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin: 4px 0 14px 0;
+        }
+
+        .fin-item {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            padding-top: 10px;
+            border-top: 1px solid rgba(201, 150, 47, 0.3);
+            margin-top: 10px;
+        }
+
+        .fin-box-upsell {
+            background: var(--emerald-light);
+            border: 2px solid var(--emerald);
+            border-radius: 14px;
+            padding: 22px;
+            position: relative;
+        }
+
+        .upsell-tag {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: var(--emerald);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tamanho da Oportunidade */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .num-card {
+            background: #FAF6F1;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .num-big {
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .num-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .num-text {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .case-study-box {
+            background: linear-gradient(135deg, rgba(59,23,11,0.06) 0%, rgba(16,185,129,0.06) 100%);
+            border: 1.5px solid rgba(59,23,11,0.2);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .case-study-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .case-mini-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 8px;
+        }
+
+        .case-mini-card small {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .case-mini-card strong {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+
+        /* Developer Bar */
+        .dev-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .dev-info { display: flex; align-items: center; gap: 14px; }
+
+        .dev-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(201, 150, 47, 0.4);
+            flex-shrink: 0;
+        }
+
+        .dev-text h4 { font-size: 1rem; font-weight: 800; color: var(--text-dark); }
+        .dev-text p { font-size: 0.84rem; color: var(--text-muted); }
+
+        .dev-links { display: flex; gap: 8px; }
+
+        .btn-dev-link {
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #F5F0E9;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-dev-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(59, 23, 11, 0.06);
+        }
+
+        /* CTA Accept */
+        .cta-box {
+            background: #221208;
+            color: #FFFFFF;
+            border-radius: 20px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-box h3 { font-size: 1.5rem; color: #FFFFFF; margin-bottom: 8px; font-family: var(--font-heading); font-weight: 800; }
+        .cta-box p { font-size: 0.95rem; color: #C9B8A8; margin-bottom: 24px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+        .btn-wa-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: #25D366;
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-wa-action:hover {
+            background: #1EBE57;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 640px) {
+            .offer-title { font-size: 1.7rem; }
+            .domain-strip { flex-direction: column; align-items: flex-start; }
+            .domain-price strong { text-align: left; }
+            .feature-grid, .financial-split, .numbers-grid, .case-study-grid { grid-template-columns: 1fr; }
+            .dev-bar { flex-direction: column; align-items: flex-start; }
+            .dev-links { width: 100%; }
+            .btn-dev-link { flex: 1; text-align: center; }
+            .comparison-table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Nav -->
+    <nav class="proposal-nav">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand-logo-link" aria-label="Voltar para a demonstração do site">
+                <img src="assets/logo.png" alt="Dileta Pastelaria Logo" style="height: 36px; width: auto;">
+            </a>
+            <a href="index.html" class="back-link">
+                <i data-lucide="arrow-left"></i> Ver Site Exemplo
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Main Hook Banner -->
+        <section class="offer-hero">
+            <div class="offer-card-main">
+                <span class="offer-badge">Proposta de Parceria Comercial</span>
+                <h1 class="offer-title">O Novo Canal Próprio da <span>Dileta Pastelaria 🥟</span></h1>
+                <p class="offer-desc">Cardápio interativo completo com os pastéis, combos e petiscos da casa, domínio 100% da marca Dileta e pedido consolidado direto no WhatsApp oficial: (54) 99617-8009.</p>
+            </div>
+        </section>
+
+        <!-- Domínio Próprio -->
+        <div class="domain-strip">
+            <div>
+                <span style="font-size: 0.78rem; color: #047857; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">DOMÍNIO PRÓPRIO A RECUPERAR</span>
+                <div class="domain-name">diletapastelaria.com.br</div>
+            </div>
+            <div class="domain-price">
+                <strong>Incluso no Projeto</strong>
+                <span>Registro + Hospedagem de Alta Performance + SSL</span>
+            </div>
+        </div>
+
+        <!-- O Tamanho da Oportunidade -->
+        <section class="section-card">
+            <h2 class="section-title"><i data-lucide="trending-up"></i> O Tamanho da Oportunidade</h2>
+
+            <div class="numbers-grid">
+                <div class="num-card">
+                    <div class="num-big">wdelivery.com.br</div>
+                    <div class="num-title">Onde o Cardápio Mora Hoje</div>
+                    <div class="num-text">O pedido online da Dileta hoje roda em <em>dileta.wdelivery.com.br</em> — um subdomínio de uma plataforma terceira, com "Powered by wdelivery.com.br" no rodapé.</div>
+                </div>
+
+                <div class="num-card">
+                    <div class="num-big">0%</div>
+                    <div class="num-title">Taxa no Canal Próprio</div>
+                    <div class="num-text">No site oficial da Dileta, 100% do valor de cada pedido fica com a casa — sem comissão de intermediário.</div>
+                </div>
+
+                <div class="num-card">
+                    <div class="num-big">597 Avaliações</div>
+                    <div class="num-title">Público Que Já Pede Online</div>
+                    <div class="num-text">É o número de avaliações já registradas no cardápio digital atual — prova que o público de delivery da Dileta já existe e está pronto pra migrar pro canal próprio.</div>
+                </div>
+
+                <div class="num-card">
+                    <div class="num-big">2 Toques</div>
+                    <div class="num-title">Montagem do Pedido</div>
+                    <div class="num-text">Cliente escolhe o pastel, o tamanho e envia direto para o WhatsApp da Dileta.</div>
+                </div>
+            </div>
+
+            <!-- Simulação: referência de mercado -->
+            <div class="case-study-box">
+                <div class="case-study-header">
+                    <i data-lucide="calculator" style="color: #8A6215; width: 22px; height: 22px;"></i>
+                    <span>Referência de Mercado: Comissão em Apps de Delivery</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.5;">
+                    A taxa média de comissão em apps de delivery como o iFood gira em torno de <strong>23%</strong> do valor de cada pedido, somando comissão e taxas de entrega. É uma referência de mercado — o quanto custaria abrir esse canal ali, e o quanto deixa de custar dentro de um canal 100% próprio da Dileta.
+                </p>
+                <div class="case-study-grid">
+                    <div class="case-mini-card">
+                        <small>A cada R$100 vendidos em app de delivery</small>
+                        <strong style="color: #EF4444;">R$ 77,00</strong>
+                    </div>
+                    <div class="case-mini-card">
+                        <small>A cada R$100 vendidos no canal próprio</small>
+                        <strong style="color: var(--emerald);">R$ 100,00</strong>
+                    </div>
+                    <div class="case-mini-card">
+                        <small>Ganho extra a cada R$100 migrados</small>
+                        <strong style="color: #8A6215;">+ R$ 23,00</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Escopo -->
+        <section class="section-card">
+            <h2 class="section-title"><i data-lucide="layers"></i> O Que Está Incluído</h2>
+
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h4><i data-lucide="utensils"></i> Cardápio Interativo Completo</h4>
+                    <p>Pastéis gourmet, salgados, doces, combo do dia, rocca de fiar, petiscos e sobremesas cadastrados com fotos e preços reais da casa.</p>
+                </div>
+                <div class="feature-box">
+                    <h4><i data-lucide="globe"></i> Domínio Próprio da Marca</h4>
+                    <p>Recuperação de diletapastelaria.com.br, saindo do subdomínio genérico da plataforma atual.</p>
+                </div>
+                <div class="feature-box">
+                    <h4><i data-lucide="message-square"></i> Disparo Direto via WhatsApp</h4>
+                    <p>Pedidos chegam 100% formatados no WhatsApp oficial (54) 99617-8009, sem intermediário no meio do caminho.</p>
+                </div>
+                <div class="feature-box">
+                    <h4><i data-lucide="truck"></i> Tele-Entrega & Retirada no Balcão</h4>
+                    <p>Escolha de modalidade pelo cliente com preenchimento facilitado de endereço e forma de pagamento.</p>
+                </div>
+                <div class="feature-box">
+                    <h4><i data-lucide="share-2"></i> Integração de Redes Sociais</h4>
+                    <p>Link direto e oficial para o Instagram (@diletapastelaria) e localização no Google Maps no rodapé.</p>
+                </div>
+                <div class="feature-box">
+                    <h4><i data-lucide="refresh-cw"></i> Suporte & Atualizações</h4>
+                    <p>Hospedagem dedicada em nuvem, certificado SSL e suporte contínuo para alteração de itens e preços.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparativo -->
+        <section class="section-card">
+            <h2 class="section-title"><i data-lucide="scale"></i> Canal Próprio Onira vs Cardápio Atual</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Recurso</th>
+                        <th style="color: var(--primary);">Site Dileta (Onira)</th>
+                        <th>wdelivery.com.br (atual)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Domínio</strong></td>
+                        <td style="color: var(--emerald); font-weight: 800;">diletapastelaria.com.br</td>
+                        <td style="color: #EF4444;">dileta.wdelivery.com.br</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marca no Rodapé</strong></td>
+                        <td style="color: var(--emerald); font-weight: 700;">100% Dileta Pastelaria</td>
+                        <td style="color: var(--text-muted);">"Powered by wdelivery.com.br"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relação com o Cliente</strong></td>
+                        <td style="color: var(--emerald); font-weight: 700;">WhatsApp direto da loja</td>
+                        <td style="color: var(--text-muted);">Cadastro/login na plataforma terceira</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Investimento -->
+        <section class="section-card">
+            <h2 class="section-title"><i data-lucide="badge-dollar-sign"></i> Investimento & Condições</h2>
+
+            <div class="financial-split">
+                <!-- Oferta Principal -->
+                <div class="fin-box-main">
+                    <span class="fin-label">⭐ Oferta Principal • Site Onira.fly</span>
+                    <div class="fin-total">3x R$ 800,00</div>
+                    <div class="fin-item">
+                        💵 <strong>Implementação:</strong> R$ 2.400,00 em 3x de R$ 800,00, sem permuta.
+                    </div>
+                    <div class="fin-item">
+                        ⚡ <strong>Mensalidade:</strong> R$ 100,00/mês de atualização e acompanhamento — hospedagem, SSL e alterações de cardápio e preços.
+                    </div>
+                </div>
+
+                <!-- Upsell Opcional -->
+                <div class="fin-box-upsell">
+                    <span class="upsell-tag">🚀 UPSELL OPCIONAL</span>
+                    <span class="fin-label" style="color: #047857;">Acelerador Google Meu Negócio</span>
+                    <div class="fin-total" style="color: var(--emerald);">+ R$ 100/mês <small style="font-size:0.75rem; color:var(--text-muted); display:block; font-weight:600;">(3 primeiros meses)</small></div>
+                    <div class="fin-item">
+                        📍 <strong>Otimização do Perfil:</strong> a Dileta já tem grande volume de pedidos, mas a nota no Google (3,5 com mais de 1.600 avaliações) não reflete o padrão da casa. Ajuste completo do perfil por R$ 300,00, parcelado em +R$ 100,00/mês nas 3 primeiras mensalidades.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formas de Pagamento -->
+            <div style="background: #FAF6F1; border: 1px solid var(--border); border-radius: 12px; padding: 18px;">
+                <h4 style="font-family: var(--font-heading); font-size: 0.95rem; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
+                    💳 Opções de Pagamento Facilitado:
+                </h4>
+                <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; padding-left: 18px;">
+                    <li><strong>Pix Direto Onira Labs:</strong> pagamento imediato sem taxas bancárias extras.</li>
+                    <li><strong>Cartão de Crédito:</strong> parcelamento em até 3x ou assinatura mensal recorrente.</li>
+                    <li><strong>Boleto Bancário PJ:</strong> faturamento direto para a razão social da Dileta.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Desenvolvedor -->
+        <div class="dev-bar">
+            <div class="dev-info">
+                <img src="assets/jeff-avatar.webp" alt="Jefferson Motta (Jeff)" class="dev-avatar">
+                <div class="dev-text">
+                    <h4>Jeff Motta • Onira Labs</h4>
+                    <p>Desenvolvimento de Software, Design & Presença Digital em Caxias do Sul</p>
+                </div>
+            </div>
+            <div class="dev-links">
+                <a href="https://jeffmotta.framer.website" target="_blank" rel="noopener noreferrer" class="btn-dev-link">Portfólio</a>
+                <a href="https://www.linkedin.com/in/jeff-motta" target="_blank" rel="noopener noreferrer" class="btn-dev-link">LinkedIn</a>
+            </div>
+        </div>
+
+        <!-- CTA Aceite -->
+        <section class="cta-box">
+            <h3>Vamos ativar o canal próprio da Dileta?</h3>
+            <p>Clique abaixo para falar direto com o Jeff no WhatsApp, tirar qualquer dúvida e iniciar a publicação do site oficial hoje mesmo.</p>
+            <a href="https://wa.me/5554996862169?text=Ol%C3%A1%20Jeff!%20Li%20a%20proposta%20do%20Onira.fly%20para%20a%20Dileta%20Pastelaria%20(3x%20800)%20e%20quero%20ativar%20o%20site%20pr%C3%B3prio!" target="_blank" rel="noopener noreferrer" class="btn-wa-action">
+                <i data-lucide="send"></i>
+                <span>Aceitar Proposta no WhatsApp</span>
+            </a>
+        </section>
+
+    </main>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
