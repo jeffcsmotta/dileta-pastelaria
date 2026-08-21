@@ -1204,87 +1204,71 @@ function setupEventListeners() {
 // Send Formatted Order to WhatsApp
 function sendWhatsAppOrder() {
     if (cart.length === 0) {
-        showToast('⚠️ Adicione ao menos um item ao carrinho antes de finalizar.');
+        showToast('🥟 Seu carrinho está vazio!');
         return;
     }
 
-    const nameInput = document.getElementById('cust-name');
-    const addressInput = document.getElementById('cust-address');
-    const cashChangeInput = document.getElementById('cash-change-val');
+    const customerName = document.getElementById('cust-name') ? document.getElementById('cust-name').value.trim() : '';
+    const customerAddress = document.getElementById('cust-address') ? document.getElementById('cust-address').value.trim() : '';
+    const cashChange = document.getElementById('cash-change-val') ? document.getElementById('cash-change-val').value.trim() : '';
 
-    const name = nameInput ? nameInput.value.trim() : '';
-    const address = addressInput ? addressInput.value.trim() : '';
-    const cashChange = cashChangeInput ? cashChangeInput.value.trim() : '';
-
-    if (deliveryType === 'delivery' && !address) {
-        showToast('⚠️ Por favor, informe seu endereço completo de entrega.');
-        if (addressInput) addressInput.focus();
+    if (fulfillmentType === 'delivery' && !customerAddress) {
+        showToast('📍 Informe o endereço para entrega');
         return;
     }
 
-    const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+    const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
 
-    let msg = `🥟 *NOVO PEDIDO - DILETA PASTELARIA*\n`;
-    msg += `------------------------------------\n`;
-    msg += `📦 *Tipo:* ${deliveryType === 'delivery' ? '🛵 Tele-Entrega (Caxias do Sul)' : '🛍️ Retirada no Balcão (BR-116, 19055, N. Sra. de Lourdes)'}\n`;
-    if (name) msg += `👤 *Cliente:* ${name}\n`;
-    if (deliveryType === 'delivery' && address) {
-        msg += `🏠 *Endereço:* ${address}\n`;
-    }
-    msg += `\n*🛒 ITENS DO PEDIDO:*\n`;
+    let msg = `${fulfillmentType === 'delivery' ? 'Entrega em domicílio' : 'Retirada no balcão'}
 
-    cart.forEach((item, idx) => {
-        const itemSum = item.unitPrice * item.qty;
-        msg += `${idx + 1}. *${item.qty}x ${item.name}* (${item.sizeName})\n`;
-        if (item.obs) {
-            msg += `   ├ 📝 *Obs:* ${item.obs}\n`;
-        }
-        msg += `   └ *Subtotal:* R$ ${itemSum.toFixed(2).replace('.', ',')}\n\n`;
+`;
+
+    cart.forEach(i => {
+        const itemSum = i.price * i.quantity;
+        msg += `*${i.quantity}x* ${i.title}
+`;
+        msg += `R$ ${itemSum.toFixed(2).replace('.', ',')}
+`;
+        if (i.notes) msg += `_Obs: ${i.notes}_
+`;
+        msg += `
+`;
     });
 
-    msg += `------------------------------------\n`;
-    msg += `💰 *Subtotal:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
-    if (deliveryType === 'delivery') {
-        msg += `🛵 *Taxa de Entrega:* a combinar conforme o endereço\n`;
-    } else {
-        msg += `🛵 *Taxa de Entrega:* Grátis (Retirada no Balcão)\n`;
+    msg += `*Itens: R$ ${subtotal.toFixed(2).replace('.', ',')}*
+`;
+    if (fulfillmentType === 'delivery') {
+        msg += `Entrega a combinar
+`;
+    }
+    msg += `
+`;
+
+    if (customerName) msg += `*${customerName}*
+`;
+    if (fulfillmentType === 'delivery' && customerAddress) {
+        msg += `${customerAddress}
+`;
     }
 
-    msg += `\n💳 *FORMA DE PAGAMENTO:*\n`;
-    if (selectedPayment === 'Pix') {
-        msg += `⚡ *Pix (Chave / QR Code enviado na confirmação)*\n`;
-    } else if (selectedPayment.toLowerCase().includes('dinheiro')) {
-        msg += `💵 *Dinheiro* ${cashChange ? `(Troco para R$ ${cashChange})` : '(Sem troco)'}\n`;
+    const isCash = selectedPayment.toLowerCase().includes('dinheiro');
+    const isPix = selectedPayment.toLowerCase().includes('pix');
+
+    if (isPix) {
+        msg += `Pagamento em Pix — combinamos a chave por aqui
+`;
+    } else if (isCash) {
+        msg += `Pagamento em dinheiro — ${cashChange ? `troco para R$ ${cashChange}` : 'sem troco'}
+`;
     } else {
-        msg += `💳 *Cartão de Crédito/Débito (Levar maquininha)*\n`;
+        msg += `Pagamento no cartão — favor levar a maquininha
+`;
     }
 
-    msg += `------------------------------------\n`;
-    msg += `⏱️ *Aguardando confirmação do atendente em poucos minutos.*\n`;
-    msg += `------------------------------------\n`;
-    msg += `_Pedido enviado pelo Site Oficial Dileta Pastelaria_`;
+    msg += `
+_Enviado pelo site da Dileta Pastelaria_`;
 
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+    const url = `https://wa.me/${CLIENT_WHATSAPP}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
 }
-
-// Toast Notification
-function showToast(message) {
-    const existing = document.querySelector('.toast-container');
-    if (existing) existing.remove();
-
-    const container = document.createElement('div');
-    container.className = 'toast-container';
-    container.innerHTML = `<div class="toast-box">${message}</div>`;
-    document.body.appendChild(container);
-
-    setTimeout(() => {
-        container.remove();
-    }, 3200);
-}
-
-// Make functions globally available
-window.openCart = openCart;
-window.closeCart = closeCart;
-window.changeCartQty = changeCartQty;
 window.sendWhatsAppOrder = sendWhatsAppOrder;
