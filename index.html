@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dileta Pastelaria | Cardápio Digital & Pedidos WhatsApp | Caxias do Sul</title>
+    <meta name="description" content="Cardápio digital oficial da Dileta Pastelaria em Caxias do Sul. Pastéis gourmet, salgados, doces, combos e petiscos com pedido direto e rápido via WhatsApp.">
+    <meta name="keywords" content="Dileta Pastelaria, Pastel Caxias do Sul, Cardápio Dileta, Tele entrega Dileta, Pastel Nossa Senhora de Lourdes">
+
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3B170B">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=20260819a">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-wrapper" aria-label="Página Inicial da Dileta Pastelaria">
+                <img src="assets/logo.png" alt="Dileta Pastelaria" class="brand-logo-img">
+                <h1 class="sr-only">Dileta Pastelaria</h1>
+            </a>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Delivery &amp; Retirada no Balcão</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="proposta.html" class="nav-link-btn">Proposta</a>
+
+                <!-- Botão Limpar Pedido (visível quando houver itens) -->
+                <button type="button" class="cart-clear-btn" id="cart-clear-header" onclick="window.askClearCart()" title="Limpar pedido" style="display:none;" aria-label="Limpar pedido">
+                    <i data-lucide="trash-2"></i>
+                </button>
+
+                <!-- Botão Carrinho -->
+                <button type="button" class="btn-cart-trigger" id="btn-cart-nav" onclick="window.openCart()">
+                    <i data-lucide="shopping-bag" style="width:18px; height:18px;"></i>
+                    <span class="cart-label">Carrinho</span>
+                    <span class="cart-total-header" id="cart-total-header">R$ 0,00</span>
+                    <span class="cart-count-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION PRINCIPAL: CARDÁPIO DIRETO -->
+    <main class="section-menu-main" id="cardapio">
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="section-title-dark">Cardápio da Dileta Pastelaria</h2>
+                <p class="section-subtitle-dark">🏆 Vencedora do Prêmio Destaque Gastronômico Sálvia. Clique no item para escolher o tamanho e enviar direto pro WhatsApp.</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Buscar no cardápio (ex: carne, frango, doce, combo)...">
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="category-filter" id="category-filters">
+                <button type="button" class="filter-pill active" data-category="todos">🔥 Todos os Itens</button>
+                <button type="button" class="filter-pill" data-category="combo-do-dia">🎁 Combo do Dia</button>
+                <button type="button" class="filter-pill" data-category="pasteis-gourmet">⭐ Pastéis Gourmet</button>
+                <button type="button" class="filter-pill" data-category="pasteis-salgados">🥟 Pastéis Salgados</button>
+                <button type="button" class="filter-pill" data-category="pasteis-doces">🍫 Pastéis Doces</button>
+                <button type="button" class="filter-pill" data-category="pasteis-doces-especiais">✨ Doces Especiais</button>
+                <button type="button" class="filter-pill" data-category="rocca-de-fiar">🧊 Rocca de Fiar</button>
+                <button type="button" class="filter-pill" data-category="petiscos">🍟 Petiscos</button>
+                <button type="button" class="filter-pill" data-category="sobremesas">🍮 Sobremesas</button>
+                <button type="button" class="filter-pill" data-category="bebidas">🥤 Bebidas</button>
+            </div>
+
+            <!-- Dynamic Catalog Grid populated by app.js -->
+            <div class="menu-grid" id="menu-grid">
+                <!-- Javascript populates cards here -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer with Social Media Links -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Dileta Pastelaria" class="footer-logo-img">
+                    <p>Pastéis fritos na hora, salgados, doces e combos em Caxias do Sul desde 2008. Vencedora do Prêmio Destaque Gastronômico Sálvia.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#cardapio">Cardápio Digital</a></li>
+                        <li><a href="proposta.html">Proposta Comercial</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Redes &amp; Contato</h4>
+                    <div class="footer-social-grid">
+                        <a href="https://www.instagram.com/diletapastelaria/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <i data-lucide="instagram"></i> Instagram (@diletapastelaria)
+                        </a>
+                        <a href="https://wa.me/5554996178009" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <i data-lucide="message-circle"></i> WhatsApp Tele-Entrega
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Dileta+Pastelaria+BR-116+19055+Nossa+Senhora+de+Lourdes+Caxias+do+Sul" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <i data-lucide="map-pin"></i> Como Chegar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Dileta Pastelaria • BR-116, 19055 - Nossa Senhora de Lourdes, Caxias do Sul - RS</div>
+                <div>Desenvolvido por <a href="proposta.html" style="color:var(--secondary); font-weight:700; text-decoration:none;">Onira Labs (Jeff Motta)</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Personalização do Produto -->
+    <div class="item-modal-overlay" id="item-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden onclick="if(event.target === this) window.closeCustomizeModal()">
+        <div class="item-modal">
+            <button type="button" class="item-modal-close-btn" onclick="window.closeCustomizeModal()" aria-label="Fechar personalização">
+                <i data-lucide="x"></i>
+            </button>
+            <img src="" alt="" id="modal-img" class="item-modal-img">
+
+            <div class="item-modal-body">
+                <div class="item-modal-header-info">
+                    <h3 class="item-modal-title" id="modal-title">Título do Item</h3>
+                    <p class="item-modal-desc" id="modal-desc">Descrição do pastel...</p>
+                </div>
+
+                <div id="modal-options-container">
+                    <!-- Javascript populates: Tamanhos (Radio) e Observação -->
+                </div>
+            </div>
+
+            <div class="item-modal-footer">
+                <div class="modal-qty-control">
+                    <button type="button" class="modal-qty-btn" onclick="window.modalChangeQty(-1)" aria-label="Diminuir quantidade">-</button>
+                    <span class="modal-qty-num" id="modal-qty-num">1</span>
+                    <button type="button" class="modal-qty-btn" onclick="window.modalChangeQty(1)" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <button type="button" class="btn-modal-add" onclick="window.modalConfirmAdd()">
+                    <span>Adicionar ao Pedido</span>
+                    <span id="modal-btn-price">R$ 0,00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay" onclick="window.closeCart()"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <div class="cart-header-title">
+                <i data-lucide="shopping-bag"></i>
+                <span>Seu Pedido Dileta</span>
+            </div>
+            <button type="button" class="btn-continue-shopping" onclick="window.closeCart()">
+                <i data-lucide="arrow-left" style="width:14px; height:14px;"></i>
+                <span>Voltar ao Cardápio</span>
+            </button>
+        </div>
+
+        <div class="cart-body">
+            <!-- Cart Items Section -->
+            <div class="cart-section">
+                <div class="cart-section-title">ITENS SELECIONADOS</div>
+                <div id="cart-items-container" class="cart-items-container">
+                    <!-- JS populated -->
+                </div>
+            </div>
+
+            <!-- Delivery Type Toggle -->
+            <div class="cart-option-group">
+                <label>MODALIDADE DO PEDIDO:</label>
+                <div class="delivery-toggle">
+                    <button type="button" class="del-btn active" data-type="delivery">
+                        <i data-lucide="truck"></i> Tele-Entrega
+                    </button>
+                    <button type="button" class="del-btn" data-type="retirada">
+                        <i data-lucide="store"></i> Retirar no Balcão
+                    </button>
+                </div>
+            </div>
+
+            <!-- Address / Customer Form -->
+            <div class="cart-option-group" id="address-box">
+                <label>SEUS DADOS PARA ENTREGA:</label>
+                <input type="text" id="cust-name" class="input-dark" placeholder="Seu Nome Completo *" style="margin-bottom:8px;">
+                <input type="text" id="cust-address" class="input-dark" placeholder="Endereço Completo (Rua, Nº, Bairro, Apto) *">
+            </div>
+
+            <!-- Payment Method Toggle (Cartão, Pix, Dinheiro) -->
+            <div class="cart-option-group">
+                <label>FORMA DE PAGAMENTO:</label>
+                <div class="payment-toggle">
+                    <button type="button" class="pay-btn active" data-pay="Cartão de Crédito/Débito">
+                        <i data-lucide="credit-card"></i> Cartão
+                    </button>
+                    <button type="button" class="pay-btn" data-pay="Pix">
+                        <i data-lucide="qr-code"></i> Pix
+                    </button>
+                    <button type="button" class="pay-btn" data-pay="Dinheiro">
+                        <i data-lucide="banknote"></i> Dinheiro
+                    </button>
+                </div>
+
+                <!-- Cash Change Box -->
+                <div id="cash-change-box" style="display:none; margin-top:8px;">
+                    <input type="text" id="cash-change-val" class="input-dark" placeholder="Troco para quanto? Ex: R$ 50,00">
+                </div>
+
+                <!-- Attendant Response Disclaimer Box -->
+                <div class="attendant-disclaimer-box">
+                    <i data-lucide="clock"></i>
+                    <div>
+                        <strong>Confirmação em Poucos Minutos</strong>
+                        <p>Seu pedido será recebido e respondido por um atendente em poucos minutos via WhatsApp para confirmação e taxa de entrega.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Breakdown -->
+            <div class="cart-summary">
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-line">
+                    <span>Taxa de Entrega:</span>
+                    <span>A combinar</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Subtotal Estimado:</span>
+                    <span id="cart-total-price">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- Submit CTA -->
+            <button type="button" class="btn-send-whatsapp" onclick="window.sendWhatsAppOrder()">
+                <i data-lucide="send"></i>
+                <span>Enviar Pedido via WhatsApp</span>
+            </button>
+
+            <div class="onira-signature">
+                <span>Tecnologia por <strong>Onira Labs</strong></span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Modal de Confirmação: Limpar Pedido -->
+    <div class="confirm-overlay" id="confirm-clear" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title" hidden>
+        <div class="confirm-box">
+            <div class="confirm-icon"><i data-lucide="trash-2"></i></div>
+            <h3 class="confirm-title" id="confirm-clear-title">Limpar o pedido?</h3>
+            <p class="confirm-text" id="confirm-clear-text">Você vai remover os itens do seu pedido.</p>
+            <p class="confirm-warning">Esta ação não pode ser desfeita.</p>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-btn confirm-cancel" id="confirm-clear-no" onclick="window.closeClearModal()">
+                    Manter o pedido
+                </button>
+                <button type="button" class="confirm-btn confirm-ok" id="confirm-clear-yes" onclick="window.confirmClearCart()">
+                    Sim, limpar tudo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Customer Service Button -->
+    <a href="https://wa.me/5554996178009?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20na%20Dileta%20Pastelaria." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar com a Dileta Pastelaria no WhatsApp">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+    </a>
+
+    <!-- Convite da Onira. Fica fora do fluxo de compra de proposito: quem veio
+         pedir pastel nao pode tropecar nele. Dispensavel, e a escolha do
+         visitante fica guardada no navegador. -->
+    <!-- FLOATING ONIRA PROPOSAL WIDGET (RETRÁTIL & TRANSPARENTE AO SCROLL) -->
+    <div class="onira-cta" id="onira-cta">
+        <a class="onira-cta-link" href="proposta.html" rel="nofollow">
+            <img src="assets/jeff-avatar.webp" alt="Jefferson Motta, Onira Labs" class="onira-cta-avatar" width="40" height="40">
+            <span class="onira-cta-text">
+                <span class="onira-cta-hook">Gostou do site?</span>
+                <span class="onira-cta-call">Saiba como funciona meu trabalho →</span>
+            </span>
+        </a>
+        <button type="button" class="onira-cta-close" id="onira-cta-close" aria-label="Recolher convite" title="Recolher">
+            <i data-lucide="chevron-right"></i>
+        </button>
+        <a class="onira-cta-collapsed-pill" href="proposta.html" id="onira-cta-collapsed" aria-label="Ver Proposta">
+            <i data-lucide="sparkles"></i>
+            <span>Compre esse site</span>
+        </a>
+    </div>
+
+    <!-- App Script -->
+    <script src="app.js?v=20260819a"></script>
+</body>
+</html>
